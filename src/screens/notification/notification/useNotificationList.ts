@@ -2,7 +2,7 @@ import {API, AxiosError} from 'utils/axios'
 import {useQuery} from 'utils/react-query'
 
 const getNotifications = async () => {
-  const res = await API.get('/api/notifications?page=0&size=20')
+  const res = await API.get('/api/notifications')
 
   return res?.data.data
 }
@@ -14,7 +14,7 @@ export const useNotifications = active => {
 }
 
 const getFriendRequests = async () => {
-  const res = await API.get('/api/friends/requests')
+  const res = await API.get('/api/friends/received-requests')
 
   return res?.data?.data
 }
